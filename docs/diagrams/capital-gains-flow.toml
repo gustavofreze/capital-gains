@@ -1,0 +1,47 @@
+# capital-gains communication: a shell pipes JSON arrays of operations into the CLI on stdin; per array the CLI
+# registers each buy and sell in memory, calculates the tax of every operation and writes one JSON array to stdout.
+# Build: python3 ~/.claude/skills/arch-diagrams/scripts/build.py docs/diagrams/capital-gains-flow.toml
+
+[diagram]
+name = "capital-gains-flow"
+layout = "flow"
+theme = "default"
+title = "Capital gains CLI communication"
+eyebrow = "capital-gains · communication"
+description = """One input array through the capital-gains CLI: the shell writes the operations to stdin, the CLI \
+registers each buy and sell in an in-memory store, reads them back to calculate the tax of each operation, and \
+writes the taxes to stdout. Nothing is kept between arrays and it calls no dependency."""
+
+[focal]
+name = "capital-gains"
+kind = "service"
+subtitle = "Tax on stock market operations"
+groups = [
+  ["Buy", "Weighted average cost"],
+  ["Sell", "Profit or loss"],
+  ["Capital gain", "TaxPaid, TaxExempted"],
+  ["Losses", "Carried to next sells"],
+]
+
+[[callers]]
+name = "Shell"
+kind = "cli"
+note = ["make calculate,", "input redirection"]
+ask = "Operations, stdin"
+response = "Taxes, stdout"
+
+[[dependencies]]
+name = "No dependency call"
+note = "Standalone CLI"
+placeholder = true
+
+[store]
+name = "In memory"
+note = ["Operations, gains,", "cleared per array"]
+kind = "memory"
+write = "Saves operations"
+commit = "Reads and clears"
+
+[legend]
+card = "Caller"
+store = "In-memory store"

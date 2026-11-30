@@ -23,7 +23,7 @@ the accumulated losses. Nothing is kept between arrays.
 
 ![Capital gains communication](docs/diagrams/capital-gains-flow.svg)
 
-Sources: [capital-gains-flow.html](docs/diagrams/capital-gains-flow.html).
+Sources: [capital-gains-flow.toml](docs/diagrams/capital-gains-flow.toml).
 
 ### Use cases
 

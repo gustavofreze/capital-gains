@@ -27,7 +27,7 @@ groups = [
 name = "Shell"
 kind = "cli"
 note = ["make calculate,", "input redirection"]
-ask = "Operations, stdin"
+ask = "Pipes operations"
 response = "Taxes, stdout"
 
 [[dependencies]]
